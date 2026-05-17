@@ -769,8 +769,26 @@ input[type="range"]::-moz-range-thumb {
 .rail-section:last-child { border-bottom: none; }
 
 .rail-section.rail-decision {
-  max-height: 260px;
+  max-height: 220px;
   flex-shrink: 0;
+}
+.rail-section.rail-commander-brief .brief-body {
+  max-height: 260px;
+}
+.rail-section.rail-commander-brief .rail-section-head .panel-tag {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.rail-section.rail-cot {
+  min-height: 180px;
+}
+.rail-section.rail-eventlog {
+  max-height: 180px;
+  flex-shrink: 0;
+}
+.rail-section.rail-eventlog .event-log {
+  max-height: 120px;
+  overflow-y: auto;
 }
 .rail-section.rail-legend {
   flex-shrink: 0;
@@ -803,6 +821,18 @@ input[type="range"]::-moz-range-thumb {
 .thinking-feed::-webkit-scrollbar-thumb {
   background: rgba(200, 180, 255, 0.3);
   border-radius: 999px;
+}
+/* Fleet Status now occupies vp-brief grid cell; agent-list fills remaining space */
+.vp-brief .agent-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+/* Threat Board beside Survival Curve — priority list fills panel */
+.vp-threat .priority-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
 }
 .thinking-row {
   padding: 6px 8px 7px;
@@ -938,12 +968,12 @@ input[type="range"]::-moz-range-thumb {
   min-height: 0;
 }
 
-/* default span */
+/* default span — vp-mission moved to right rail */
 .vp-2d      { grid-column: 1 / span 1; grid-row: 1; }
 .vp-3d      { grid-column: 2 / span 2; grid-row: 1; }
 .vp-brief   { grid-column: 1 / span 1; grid-row: 2; }
 .vp-trend   { grid-column: 2 / span 1; grid-row: 2; }
-.vp-mission { grid-column: 3 / span 1; grid-row: 2; }
+.vp-threat  { grid-column: 3 / span 1; grid-row: 2; }
 
 .panel {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0)), var(--bg-1);
@@ -2084,9 +2114,9 @@ pre::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99
   }
   .vp-2d      { grid-column: 1 / span 2; grid-row: 1; }
   .vp-3d      { grid-column: 1 / span 2; grid-row: 2; }
-  .vp-brief   { grid-column: 1; grid-row: 3; }
-  .vp-trend   { grid-column: 2; grid-row: 3; }
-  .vp-mission { grid-column: 1 / span 2; grid-row: 4; }
+  .vp-brief   { grid-column: 1 / span 2; grid-row: 3; }
+  .vp-trend   { grid-column: 1; grid-row: 4; }
+  .vp-threat  { grid-column: 2; grid-row: 4; }
 }
 
 @media (max-width: 760px) {

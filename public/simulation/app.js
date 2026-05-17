@@ -6899,17 +6899,22 @@ const TOUR_STEPS = [
     body: "First-person from the active agent. Press 1–4 to switch, or arrow keys to cycle."
   },
   {
-    selector: ".cc-rail-r .rail-section:nth-of-type(1)",
-    title: "Threat board",
-    body: "Gemma-4 re-ranks every victim each tick by survival window × signal strength × access cost. The top of this list is your next move."
-  },
-  {
-    selector: ".cc-rail-r .rail-section:nth-of-type(2)",
+    selector: ".vp-brief",
     title: "Fleet status",
     body: "Battery and current task per agent. Yellow text = actively assigned."
   },
   {
-    selector: ".vp-brief",
+    selector: ".vp-threat",
+    title: "Threat board",
+    body: "Gemma-4 re-ranks every victim each tick by survival window × signal strength × access cost. The top of this list is your next move."
+  },
+  {
+    selector: ".rail-decision",
+    title: "Decision Hub",
+    body: "Allocator chain-of-thought — streams live in GEMMA4 mode when LM Studio answers."
+  },
+  {
+    selector: ".rail-commander-brief",
     title: "Commander brief",
     body: "Plain-language explanation of why the planner chose what it chose."
   },

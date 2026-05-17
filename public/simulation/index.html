@@ -347,12 +347,12 @@
           <article class="vp vp-brief panel">
             <header class="vp-head compact">
               <div>
-                <span class="kicker">Gemma 4 · Mission Synthesis</span>
-                <h2>Commander Brief</h2>
+                <span class="kicker">M02 · Distributed task allocation</span>
+                <h2>Fleet Status</h2>
               </div>
-              <span class="panel-tag">AUTO</span>
+              <span class="count-pill" id="fleetCount">0</span>
             </header>
-            <div id="briefText" class="brief-body" aria-live="polite"></div>
+            <div id="agentList" class="agent-list"></div>
           </article>
 
           <article class="vp vp-trend panel">
@@ -365,8 +365,44 @@
             <canvas id="survivalChart" width="380" height="160"></canvas>
           </article>
 
-          <article class="vp vp-mission panel">
-            <header class="vp-head compact vp-mission-head">
+          <article class="vp vp-threat panel">
+            <header class="vp-head compact">
+              <div>
+                <span class="kicker">M03 · Survival ranking</span>
+                <h2>Threat Board</h2>
+              </div>
+              <span class="count-pill" id="threatCount">0</span>
+            </header>
+            <div id="priorityList" class="priority-list"></div>
+          </article>
+
+        </section>
+
+        <!-- ──── RIGHT RAIL · OPS BOARD ──── -->
+        <aside class="cc-rail cc-rail-r" aria-label="Operations board">
+          <section class="rail-section rail-commander-brief">
+            <header class="rail-section-head">
+              <div>
+                <span class="kicker">Gemma 4 · Mission Synthesis</span>
+                <h2>Commander Brief</h2>
+              </div>
+              <span class="panel-tag">AUTO</span>
+            </header>
+            <div id="briefText" class="brief-body" aria-live="polite"></div>
+          </section>
+
+          <section class="rail-section rail-decision">
+            <header class="rail-section-head">
+              <div>
+                <span class="kicker">Allocator · Chain-of-thought</span>
+                <h2>Decision Hub</h2>
+              </div>
+            </header>
+            <div id="thinkingText" class="thinking-feed" aria-live="polite"></div>
+          </section>
+
+          <section class="rail-section rail-cot grow">
+            <header class="rail-section-head vp-mission-head">
               <div>
                 <span class="kicker" id="cotPanelKicker">Gemma 4 · Mesh agents</span>
                 <h2 id="cotPanelTitle">Fleet dialogue &amp; CoT</h2>
@@ -396,19 +432,6 @@
                 <div class="cot-carousel-track cot-feed-stack" id="cotCarouselTrack" aria-live="polite"></div>
               </div>
             </div>
-          </article>
-        </section>
-
-        <!-- ──── RIGHT RAIL · OPS BOARD ──── -->
-        <aside class="cc-rail cc-rail-r" aria-label="Operations board">
-          <section class="rail-section rail-decision">
-            <header class="rail-section-head">
-              <div>
-                <span class="kicker">Allocator · Chain-of-thought</span>
-                <h2>Decision Hub</h2>
-              </div>
-            </header>
-            <div id="thinkingText" class="thinking-feed" aria-live="polite"></div>
           </section>
 
           <section class="rail-section rail-legend">
@@ -438,29 +461,7 @@
             </div>
           </section>
 
-          <section class="rail-section">
-            <header class="rail-section-head">
-              <div>
-                <span class="kicker">M03 · Survival ranking</span>
-                <h2>Threat Board</h2>
-              </div>
-              <span class="count-pill" id="threatCount">0</span>
-            </header>
-            <div id="priorityList" class="priority-list"></div>
-          </section>
-
-          <section class="rail-section">
-            <header class="rail-section-head">
-              <div>
-                <span class="kicker">M02 · Distributed task allocation</span>
-                <h2>Fleet Status</h2>
-              </div>
-              <span class="count-pill" id="fleetCount">0</span>
-            </header>
-            <div id="agentList" class="agent-list"></div>
-          </section>
-
-          <section class="rail-section grow">
+          <section class="rail-section rail-eventlog">
             <header class="rail-section-head">
               <div>
                 <span class="kicker">M05 · Mesh · Relay</span>
@@ -507,7 +508,7 @@
           <h1 class="tour-welcome-title">Welcome, operator.</h1>
           <p class="tour-welcome-body">
             This is your command center for autonomous post-disaster rescue.
-            We'll walk you through each region — eight quick stops, under 60 seconds.
+            We'll walk you through each region — nine quick stops, under 60 seconds.
           </p>
           <div class="tour-welcome-actions">
             <button type="button" class="tour-btn ghost" data-tour-action="skip">Skip</button>
@@ -530,7 +531,7 @@
           <rect id="tourHoleStroke" x="0" y="0" width="0" height="0" rx="8" ry="8" fill="none" stroke="#5dffb4" stroke-width="1.5" opacity="0.85"/>
         </svg>
         <div class="tour-caption" id="tourCaption" role="dialog" aria-live="polite">
-          <div class="tour-caption-counter"><span id="tourStepNum">01</span> / <span id="tourStepTotal">08</span></div>
+          <div class="tour-caption-counter"><span id="tourStepNum">01</span> / <span id="tourStepTotal">09</span></div>
           <h2 class="tour-caption-title" id="tourStepTitle">…</h2>
           <p class="tour-caption-body" id="tourStepBody">…</p>
           <div class="tour-caption-dots" id="tourDots"></div>
