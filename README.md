@@ -2,7 +2,13 @@
 
 **Gemma 4 on LiteRT · offline disaster response**
 
-Post-disaster heterogeneous rescue fleet (**UAV + UGV + aerostat**) coordinated by **Decision Hubs** with **Gemma 4** reasoning at the edge (**LiteRT E4B**) and optional cloud planning. Built for the **Gemma 4 Good Hackathon** (Impact: Global Resilience · Technology: LiteRT).
+Post-disaster heterogeneous rescue fleet (**UAV + UGV + aerostat**) coordinated by **Decision Hubs** with **Gemma 4** reasoning at the edge (**LiteRT E4B**) and optional cloud planning.
+
+| | |
+|---|---|
+| **Problem** | After a disaster the network is often down, so rescue drones and ground robots must plan and share work without the cloud. |
+| **Approach** | Decision hubs run Gemma 4 E4B on local hardware through LiteRT, score survivors and assign tasks to drones, ground robots and a relay aerostat. Cloud planning is optional. |
+| **Evidence** | Python tests (`pytest`) for `arc_core` · latency script `scripts/bench_gemma.sh` · precomputed playback that runs without a GPU |
 
 <p align="center">
   <img src="Website_Page.png" alt="A.R.C. website homepage" width="900"/>
@@ -18,12 +24,12 @@ Post-disaster heterogeneous rescue fleet (**UAV + UGV + aerostat**) coordinated 
 
 | Live demo | Precomputed playback |
 |-----------|----------------------|
-| [Mission Command](/simulation) — real Gemma 4 inference | [/demo-player](/demo-player) — timeline JSON replay |
+| Mission Command (`/simulation`) — real Gemma 4 inference | `/demo-player` — timeline JSON replay |
 | Requires local LiteRT weights + bridge | Works without GPU / model file |
 
 ---
 
-## Judge Quick Start (LiteRT only)
+## Quick start (LiteRT)
 
 ```bash
 # 1) Download Gemma 4 E4B LiteRT weights → models/gemma-4-E4B-it.litertlm
@@ -99,7 +105,7 @@ Writeup.md         Kaggle submission narrative
 
 ## Mission Command (`/simulation`)
 
-- **GEMMA4 / MOCK** toggle — use **GEMMA4** for hackathon screenshots and video.  
+- **GEMMA4 / MOCK** toggle — **GEMMA4** runs real inference; **MOCK** uses rule-based templates and is labelled as such in the UI.  
 - **AI metrics panel** (screenshot-friendly): `MODE · BACKEND · LATENCY · TOKENS · AGENT · ROUND`.  
 - **Phase label** syncs with mode: `CLOSED LOOP · GEMMA-4 (LiteRT)` vs `SIMULATION · RULE-BASED`.  
 - **Footer uplink/plan** — measured latency or `(simulated)` in MOCK mode (no fake fixed ms).  
@@ -109,7 +115,7 @@ FPV frames are sent as JPEG base64 to LiteRT ([conversation schema](https://gith
 
 ---
 
-## Models (hackathon compliance)
+## Models
 
 | Role | Model | Where |
 |------|--------|--------|
@@ -216,18 +222,24 @@ Optional GPU: `LITERT_BACKEND=gpu LITERT_VISION_BACKEND=gpu python scripts/liter
 
 ---
 
-## Submission docs
+## Design documents
 
 | File | Purpose |
 |------|---------|
-| [**Writeup.md**](Writeup.md) | Kaggle writeup — problem, architecture, impact |
+| [**Writeup.md**](Writeup.md) | Project write-up — problem, architecture, impact |
 | [**whitepaper.md**](whitepaper.md) | Extended system design |
 
 ---
 
 ## Safety
 
-A.R.C. is **decision support** for research and hackathon demonstration. It does not replace certified incident command or professional rescue teams.
+A.R.C. is **decision support** for research and demonstration. It does not replace certified incident command or professional rescue teams.
+
+## Limitations
+
+- Everything runs in simulation. It has not been tested with real drones or ground robots.
+- Latency depends on the hardware; this README reports no measured numbers. Run `scripts/bench_gemma.sh` on your machine.
+- MOCK mode and the precomputed playback use rule-based decisions, not the model.
 
 ---
 
@@ -241,4 +253,6 @@ A.R.C. is **decision support** for research and hackathon demonstration. It does
 
 MIT — see [LICENSE](LICENSE).
 
-**Demo video & cover:** see the [Kaggle submission](https://www.kaggle.com/competitions/gemma-4-good-hackathon) (project writeup, gallery, and linked media).
+## Hackathon submission notes
+
+Built for the **Gemma 4 Good Hackathon** (Impact: Global Resilience · Technology: LiteRT). Demo video and cover: see the [Kaggle submission](https://www.kaggle.com/competitions/gemma-4-good-hackathon).
