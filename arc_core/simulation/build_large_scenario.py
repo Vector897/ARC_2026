@@ -587,4 +587,4 @@ if __name__ == "__main__":
     print(f"     AQI      : {w['air_quality_aqi']}")
 
     print(f"\nNext step:")
-    print(f"  python -m arc_core.simulation.timeline_generator --scenario {args.output} --steps 300 --output demo_player/timeline.json")
+    print(f"  python -m arc_core.simulation.timeline_generator --scenario {args.output} --steps 300 --output public/demo-player/timeline.json")

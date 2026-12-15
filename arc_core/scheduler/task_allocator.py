@@ -161,8 +161,8 @@ class GATaskAllocator:
     — Original fitness: minimise total path length across all devices.
     — ARC adaptation: fitness = weighted sum of (path_length + urgency_miss_penalty).
 
-    Slower than GreedyAllocator but produces globally optimal assignments.
-    Suitable for: initial deployment planning, Writeup technical section.
+    Slower than the greedy TaskAllocator and usually finds a lower total cost,
+    but a GA gives no optimality guarantee. Suited to initial deployment planning.
     """
 
     def __init__(

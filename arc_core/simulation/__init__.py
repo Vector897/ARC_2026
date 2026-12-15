@@ -10,5 +10,5 @@ scenario_builder
 build_large_scenario
     Large multi-depot scenario generator.
 timeline_generator
-    Step the core forward and emit ``demo_player/timeline.json``.
+    Step the core forward and emit ``public/demo-player/timeline.json``.
 """

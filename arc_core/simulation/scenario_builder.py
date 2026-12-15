@@ -391,4 +391,4 @@ if __name__ == "__main__":
     print(f"\nNext step:")
     print(f"  python -m arc_core.simulation.timeline_generator "
           f"--scenario {args.output} "
-          f"--output demo_player/timeline.json")
+          f"--output public/demo-player/timeline.json")
