@@ -23,7 +23,7 @@ import pytest
 
 REPO_ROOT      = Path(__file__).resolve().parent.parent.parent
 SCENARIO_PATH  = REPO_ROOT / "arc_core" / "simulation" / "data" / "scenario_001.json"
-TIMELINE_PATH  = REPO_ROOT / "demo_player" / "timeline.json"
+TIMELINE_PATH  = REPO_ROOT / "public" / "demo-player" / "timeline.json"
 
 VALID_AGENT_TYPES   = {"uav", "ugv", "balloon", "drone", "ground_rescue", "ground_clear"}
 VALID_AGENT_TASKS   = {"idle", "recon", "search", "rescue", "relay",

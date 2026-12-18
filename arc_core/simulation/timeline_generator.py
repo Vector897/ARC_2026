@@ -5,7 +5,7 @@ Drives arc_core step-by-step from scenario_001.json; outputs timeline.json for z
 
 Usage:
     python -m arc_core.simulation.timeline_generator
-    python -m arc_core.simulation.timeline_generator --steps 200 --output demo_player/timeline.json
+    python -m arc_core.simulation.timeline_generator --steps 200 --output public/demo-player/timeline.json
 
 Gemma 4:
     Default mock/rules. Set GEMMA_API_KEY or LITERT_MODEL_PATH (or place models/gemma-4-E4B-it.litertlm)

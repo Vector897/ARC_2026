@@ -2,7 +2,7 @@
 
 # ── Gemma 4 / Google AI ──────────────────────────────────────────────────────
 google-genai>=1.0.0          # Gemma 4 + Gemini API (Google AI Studio)
-google-generativeai>=0.8     # Gemini 3 cloud orchestration
+google-generativeai>=0.8     # Cloud API backend in GemmaPerceiver
 
 # ── LiteRT Edge Deployment (Special Technology Track — LiteRT award) ─────────
 litert-lm>=0.11.0            # google-ai-edge/LiteRT-LM: Gemma 4 on-device inference
@@ -11,14 +11,11 @@ huggingface-hub>=0.26.0      # Download .litertlm weights (used by GemmaPerceive
 
 # ── Numerical / Scientific ───────────────────────────────────────────────────
 numpy>=1.24.0                # GA task allocator, position arithmetic
-scipy>=1.11.0                # CMA-ES optimisation (GATaskAllocator)
 
 # ── Web / API ────────────────────────────────────────────────────────────────
-flask>=3.0                   # REST APIs; litert_openai_server.py (OpenAI-compatible LiteRT bridge)
-websockets>=12.0             # Real-time push to frontend demo player
-
-# ── Visualisation ────────────────────────────────────────────────────────────
-matplotlib>=3.8              # Debug plots, trajectory visualisation
+flask>=3.0                   # scripts/litert_openai_server.py (OpenAI-compatible LiteRT bridge)
+fastapi>=0.110               # arc_core/bridge/arc_bridge.py HTTP API
+uvicorn>=0.29                # serves arc_bridge
 
 # ── Testing ──────────────────────────────────────────────────────────────────
 pytest>=8.0

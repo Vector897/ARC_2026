@@ -100,6 +100,9 @@ Writeup.md         Kaggle submission narrative
 | `/lite` | 2D lite sim (`public/lite/scenario_canvas_lite.json`) |
 | `/demo-player` | MapLibre + canvas timeline playback |
 | `/whitepaper` | System design document |
+| `/BP` | Business plan page |
+| `/Cost` | Cost estimate page |
+| `/Central-control` | Central control design page |
 
 ---
 
@@ -161,6 +164,8 @@ pytest
 ```
 
 Timeline uses **`GemmaPerceiver`** when `GEMMA_API_KEY` is set or LiteRT weights exist; otherwise rule/mock trajectory.
+
+Note: if `huggingface-hub` is installed and `models/gemma-4-E4B-it.litertlm` is missing, `GemmaPerceiver` (also used by `python -m arc_core.runners`) starts downloading the weights, which are several GB. The runner also rewrites `arc_core/simulation/data/earthquake_demo.json`. Without `--output`, `timeline_generator` writes to `demo_player/timeline.json` (the older static player); the Next.js `/demo-player` route reads `public/demo-player/timeline.json`.
 
 ### Node.js
 
