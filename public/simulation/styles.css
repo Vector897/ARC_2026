@@ -974,7 +974,7 @@ input[type="range"]::-moz-range-thumb {
   max-height: none;
 }
 
-/* Decision Hub (demo_player-style feed + typewriter rows) */
+/* Decision Hub (/demo-player-style feed + typewriter rows) */
 .thinking-feed {
   flex: 1;
   min-height: 0;
@@ -1031,7 +1031,7 @@ input[type="range"]::-moz-range-thumb {
   vertical-align: middle;
 }
 
-/* Commander brief — stacked entries (demo_player briefing-text) */
+/* Commander brief — stacked entries (/demo-player briefing-text) */
 .briefing-row {
   padding: 7px 10px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);

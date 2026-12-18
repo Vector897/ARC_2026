@@ -149,7 +149,7 @@ class TaskAllocator:
 
 # ============================================================================
 # GA Allocator (reference impl from disaster_uav_ugv_rescue_planner)
-# Use for offline planning / Writeup technical depth demonstration
+# Use for offline planning
 # ============================================================================
 
 class GATaskAllocator:
