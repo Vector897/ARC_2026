@@ -14,7 +14,7 @@ REPO_ROOT: Path = ARC_CORE_ROOT.parent
 
 # Demo / scenario artifacts shipped with the package
 SIMULATION_DATA_DIR: Path = ARC_CORE_ROOT / "simulation" / "data"
-DEMO_PLAYER_DIR: Path = REPO_ROOT / "demo_player"
+DEMO_PLAYER_DIR: Path = REPO_ROOT / "public" / "demo-player"
 
 DEFAULT_SCENARIO_PATH: Path = SIMULATION_DATA_DIR / "scenario_001.json"
 DEFAULT_TIMELINE_PATH: Path = DEMO_PLAYER_DIR / "timeline.json"

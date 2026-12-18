@@ -1,7 +1,7 @@
 import { TacticalRoadNetwork } from "../../road-network.js";
 import { currentScenePreset, getPresetBasemap } from "../config/presets.js";
 
-/* Tactical basemap — MapLibre + PMTiles (Firenze), aligned with demo_player */
+/* Tactical basemap — MapLibre + PMTiles (Firenze), aligned with /demo-player */
 export const TACTICAL_PMTILES_REMOTE = "https://pmtiles.io/protomaps(vector)ODbL_firenze.pmtiles";
 export const GEO_BOUNDS_300M = {
   label: "Firenze Centro 300m x 300m",
