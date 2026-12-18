@@ -56,7 +56,7 @@ const mlDist = path.join(root, "node_modules", "maplibre-gl", "dist");
 
 for (const p of [threeSrc, mlDist]) {
   if (!fs.existsSync(p)) {
-    console.error(`[sync-simulation-vendor] missing ${path.relative(root, p)} — run npm install`);
+    console.error(`[sync-simulation-vendor] missing ${path.relative(root, p)} — run pnpm install`);
     process.exit(1);
   }
 }
