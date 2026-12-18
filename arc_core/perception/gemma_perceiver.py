@@ -34,6 +34,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
+from arc_core.perception import litert_weights
+
 logger = logging.getLogger(__name__)
 
 # Default: repo_root/models/gemma-4-E4B-it.litertlm (override with LITERT_MODEL_PATH)
@@ -218,12 +220,13 @@ class GemmaPerceiver:
         Reference: google-ai-edge/LiteRT-LM v0.11.0
         """
         if not os.path.isfile(self._litert_model_path):
-            logger.info(
-                f"[{self.agent_id}] LiteRT model not found at {self._litert_model_path}. "
-                f"Downloading… (or set LITERT_MODEL_PATH env var)"
-            )
-            downloaded = self._download_litert_model()
-            if not downloaded:
+            if not litert_weights.auto_download_enabled():
+                logger.warning(
+                    f"[{self.agent_id}] "
+                    + litert_weights.missing_model_message(self._litert_model_path)
+                )
+                return False
+            if not self._download_litert_model():
                 return False
 
         try:
@@ -246,22 +249,9 @@ class GemmaPerceiver:
             return False
 
     def _download_litert_model(self) -> bool:
-        """Download Gemma 4 E4B LiteRT model from HuggingFace Hub."""
+        """Download Gemma 4 E4B LiteRT model from HuggingFace Hub (only when ARC_AUTO_DOWNLOAD=1)."""
         try:
-            from huggingface_hub import hf_hub_download
-            local_dir = os.path.dirname(self._litert_model_path)
-            os.makedirs(local_dir, exist_ok=True)
-            logger.info(
-                f"[{self.agent_id}] Downloading litert-community/gemma-4-E4B-it-litert-lm "
-                f"→ {local_dir} (~4GB, please wait…)"
-            )
-            hf_hub_download(
-                repo_id="litert-community/gemma-4-E4B-it-litert-lm",
-                filename="gemma-4-E4B-it.litertlm",
-                local_dir=local_dir,
-                local_dir_use_symlinks=False,
-            )
-            return os.path.isfile(self._litert_model_path)
+            return litert_weights.download(self._litert_model_path)
         except Exception as e:
             logger.warning(f"[{self.agent_id}] Model download failed: {e}")
             return False

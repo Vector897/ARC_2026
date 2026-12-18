@@ -33,6 +33,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from flask import Flask, Response, request
 
+from arc_core.perception import litert_weights
 from arc_core.perception.gemma_perceiver import DEFAULT_LITERT_MODEL_PATH
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -57,18 +58,10 @@ def get_model_path() -> str:
 def ensure_model_file(model_path: str) -> None:
     if os.path.isfile(model_path):
         return
-    local_dir = os.path.dirname(model_path) or "."
-    os.makedirs(local_dir, exist_ok=True)
-    logger.info("Downloading Gemma 4 E4B LiteRT weights into %s (large download)…", local_dir)
+    if not litert_weights.auto_download_enabled():
+        raise RuntimeError(litert_weights.missing_model_message(model_path))
     try:
-        from huggingface_hub import hf_hub_download
-
-        hf_hub_download(
-            repo_id="litert-community/gemma-4-E4B-it-litert-lm",
-            filename="gemma-4-E4B-it.litertlm",
-            local_dir=local_dir,
-            local_dir_use_symlinks=False,
-        )
+        litert_weights.download(model_path)
     except Exception as e:
         raise RuntimeError(f"Hugging Face download failed: {e}") from e
     if not os.path.isfile(model_path):

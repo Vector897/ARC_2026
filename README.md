@@ -32,8 +32,10 @@ Post-disaster heterogeneous rescue fleet (**UAV + UGV + aerostat**) coordinated 
 ## Quick start (LiteRT)
 
 ```bash
-# 1) Download Gemma 4 E4B LiteRT weights → models/gemma-4-E4B-it.litertlm
+# 1) Download Gemma 4 E4B LiteRT weights (about 4 GB) → models/gemma-4-E4B-it.litertlm
 #    https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm
+#    hf download litert-community/gemma-4-E4B-it-litert-lm gemma-4-E4B-it.litertlm --local-dir models
+#    (nothing is downloaded automatically unless ARC_AUTO_DOWNLOAD=1)
 
 pip install -r requirements.txt
 pnpm install
@@ -82,7 +84,6 @@ app/               Next.js 15 App Router
 public/simulation/ Mission Command (static UI + /api/gemma-chat)
 scripts/           litert_openai_server.py — OpenAI-compatible LiteRT bridge
 models/            Place gemma-4-E4B-it.litertlm here (not in git)
-Writeup.md         Kaggle submission narrative
 ```
 
 **Inference path (submission):** browser → `POST /api/gemma-chat` → `LITERT_OPENAI_BASE_URL` → `scripts/litert_openai_server.py` → **Gemma 4 E4B** (multimodal FPV supported).
@@ -143,6 +144,7 @@ Copy `.env.example` → `.env.local` for Next.js.
 | `GEMMA_API_KEY` | No | Google AI Studio — timeline / API mode |
 | `GEMMA_API_MODEL` | No | Default `gemma-4-26b-a4b-it` |
 | `GEMMA_MODE` | No | `litert` \| `api` \| `mock` \| `auto` for Python |
+| `ARC_AUTO_DOWNLOAD` | No | `1` lets `GemmaPerceiver` and the LiteRT bridge download the ~4 GB weights when the file is missing. Off by default |
 
 ---
 
@@ -165,7 +167,7 @@ pytest
 
 Timeline uses **`GemmaPerceiver`** when `GEMMA_API_KEY` is set or LiteRT weights exist; otherwise rule/mock trajectory.
 
-Note: if `huggingface-hub` is installed and `models/gemma-4-E4B-it.litertlm` is missing, `GemmaPerceiver` (also used by `python -m arc_core.runners`) starts downloading the weights, which are several GB. The runner also rewrites `arc_core/simulation/data/earthquake_demo.json`. Without `--output`, `timeline_generator` writes to `demo_player/timeline.json` (the older static player); the Next.js `/demo-player` route reads `public/demo-player/timeline.json`.
+If `models/gemma-4-E4B-it.litertlm` is missing, `GemmaPerceiver` (also used by `python -m arc_core.runners`) logs the manual download command and falls back to the next backend; set `ARC_AUTO_DOWNLOAD=1` to download it automatically. The LiteRT bridge stops with the same message. The runner rewrites `arc_core/simulation/data/earthquake_demo.json`. `timeline_generator` writes to `public/demo-player/timeline.json` by default, which is what the `/demo-player` route reads.
 
 ### Node.js
 
@@ -231,7 +233,6 @@ Optional GPU: `LITERT_BACKEND=gpu LITERT_VISION_BACKEND=gpu python scripts/liter
 
 | File | Purpose |
 |------|---------|
-| [**Writeup.md**](Writeup.md) | Project write-up — problem, architecture, impact |
 | [**whitepaper.md**](whitepaper.md) | Extended system design |
 
 ---
